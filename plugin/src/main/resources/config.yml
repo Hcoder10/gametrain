@@ -1,0 +1,9 @@
+# python -m gameborn.server --parkour ckpt/parkour.pt --arena ckpt/arena.pt
+sim-host: 127.0.0.1
+sim-port: 25690
+sim-timeout-ms: 10000
+# Optional: plugins/gameborn/g1-meshes.zip. Players without the pack see boxes.
+meshes:
+  http:
+    port: 25594
+    public-host: 127.0.0.1

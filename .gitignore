@@ -1,0 +1,38 @@
+# Python & packaging
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+*.secret
+*.key
+
+# Robot assets, checkpoints, training runs, and recordings
+/assets/
+checkpoints/
+ckpt/
+runs/
+out/
+eval_out/
+experiments/*/runs/
+data/live_auto_failures*
+data/amp_motions/loco/
+data/amp_motions/parkour_human*/
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mkv
+*.ts
+*.log
+MUJOCO_LOG.TXT
+
+# Gradle / Java build outputs
+plugin/build/
+plugin/.gradle/

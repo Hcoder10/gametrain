@@ -1,0 +1,31 @@
+[project]
+name = "gametrain"
+version = "0.1.0"
+description = "Gametrain: training real-physics humanoid robots inside live Minecraft with looped policies that generalize outside the game"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco==3.11.0",
+    "mujoco-warp==3.11.0",
+    "warp-lang==1.19.0",
+    "numpy",
+    "torch",
+    "pytest",
+]
+
+[project.optional-dependencies]
+streaming = [
+    "pillow",
+    "edge-tts",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools/build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gameborn*", "experiments*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

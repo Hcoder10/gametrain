@@ -1,0 +1,31 @@
+plugins { id 'java' }
+
+group = 'dev.gameborn'
+version = '0.2.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.1.2.build.74-stable'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar { archiveFileName = 'gameborn.jar' }
+
+// Plain Java checks: no test framework or additional downloads needed on the offline rig.
+sourceSets {
+    meshChecks {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+tasks.register('meshChecks', JavaExec) {
+    dependsOn meshChecksClasses
+    classpath = sourceSets.meshChecks.runtimeClasspath
+    mainClass = 'dev.gameborn.MeshChecks'
+}
+check.dependsOn meshChecks

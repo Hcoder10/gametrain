@@ -1,0 +1,24 @@
+name: gameborn
+version: '0.2.0'
+main: dev.gameborn.GamebornPlugin
+api-version: '26.1.2'
+description: Physics-simulated humanoids, drawn from a simulation server
+commands:
+  gb:
+    description: Spawn and order simulated robots
+    permission: gameborn.use
+    usage: |
+      /gb spawn [x y z]           a robot two blocks in front of you, or at a position (y = where its feet stand)
+      /gb walk <id> <east> <south>   walk at that velocity, blocks per second
+      /gb follow <id> [player|off]
+      /gb goto <id> <x> <y> <z>   or /gb goto <id> me
+      /gb fight <id> <player|selector|off>
+      /gb spar <id> <entity|off> [skill] [habit]   habit: plain, crit, axe, sprint, strafe, shield (default random)
+      /gb hurt <id> <damage> <fromx> <fromz>
+      /gb stop <id>
+      /gb remove <id|all>
+      /gb list
+      /gb view blocks|meshes|auto [player]   auto follows pack acceptance; both overlays for geometry checks
+permissions:
+  gameborn.use:
+    default: op
